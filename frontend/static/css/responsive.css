@@ -6,7 +6,6 @@
   .primary-nav a { padding-block: 9px; font-size: 22px; font-weight: 600; }
   .project { grid-template-columns: 1fr; }
   .study { grid-template-columns: 1fr 2fr; }
-  .study > .quiet { grid-column: 2; }
   .skills { grid-template-columns: 1fr 1fr; }
 }
 
@@ -27,7 +26,6 @@
   .tagline { font-size: 19px; }
   .project .project-text h3 { font-size: 26px; }
   .study { grid-template-columns: 1fr; margin-top: 40px; }
-  .study > .quiet { grid-column: 1; }
   .skills { gap: 36px 24px; }
   .skills h3 { font-size: 19px; }
 }

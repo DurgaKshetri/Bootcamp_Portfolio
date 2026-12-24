@@ -133,10 +133,10 @@ button, input, textarea { font: inherit; color: inherit; }
 .jobs ul { margin-top: 20px; padding-left: 1.1em; list-style: disc; }
 .jobs li + li { margin-top: 8px; }
 
-.study { display: grid; grid-template-columns: 3fr 5fr 4fr; gap: 12px 48px; margin-top: 56px; }
+.study { display: grid; grid-template-columns: 3fr 9fr; gap: 12px 48px; margin-top: 56px; }
 .study-years { padding-top: 3px; }
 .study h3 { margin-bottom: 6px; }
-.study .quiet p + p { margin-top: 12px; }
+.study-details, .study-details p + p { margin-top: 16px; }
 
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px 48px; margin-top: 64px; }
 .skills h3 { margin-bottom: 12px; font-size: 21px; }

@@ -6,8 +6,8 @@
     <div>
       <h3>{{ item.qualification }}</h3>
       <p>{{ item.institution }}</p>
+      {% if item.details %}<div class="study-details quiet">{{ item.details|linebreaks }}</div>{% endif %}
     </div>
-    {% if item.details %}<div class="quiet">{{ item.details|linebreaks }}</div>{% endif %}
   </article>
   {% endfor %}
 </section>
