@@ -45,6 +45,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3600);
   }
 
+  // Sections fade in and rise as they are scrolled into view. Pieces that arrive
+  // together follow each other by a moment.
+  const pieces = document.querySelectorAll(
+    ".section h2, .section-intro, .about-text, .project-text, .project-facts, .jobs > *, .study, .skills > *, " +
+    ".certificates > *, .section .post, .after-heading, .contact > div > :not(h2), .contact-form"
+  );
+  const reveal = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+      entry.target.style.setProperty("--wait", `${Math.min(index, 5) * 0.09}s`);
+      entry.target.classList.add("revealed");
+      reveal.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  pieces.forEach((piece) => {
+    piece.classList.add("reveal");
+    reveal.observe(piece);
+  });
+
   // Underline the menu link of the section being read.
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const observer = new IntersectionObserver((entries) => {
