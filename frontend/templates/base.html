@@ -1,0 +1,50 @@
+{% load static %}<!doctype html>
+<html lang="en" data-theme="{{ site.default_theme }}" style="--accent: {{ site.accent_color }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.full_name }}, {{ profile.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.meta_description }}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ profile.full_name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site.meta_description }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% if profile.photo %}{{ profile.photo.url }}{% else %}{% static 'images/profile-original.jpeg' %}{% endif %}">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+    } catch (error) {}
+  </script>
+  <link rel="icon" type="image/png" href="{% static 'icons/favicon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% if request.resolver_match.url_name != "home" %}{% url 'home' as home_url %}{% endif %}
+  <header class="site-header">
+    <div class="wrap header-row">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main">
+        <a href="{{ home_url }}#home">Home</a>
+        {% for section in sections %}{% if section.menu_label %}<a href="{{ home_url }}#{{ section.key }}">{{ section.menu_label }}</a>
+        {% endif %}{% endfor %}
+      </nav>
+      <button class="theme-toggle" type="button">Dark</button>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© {% now "Y" %} {{ profile.full_name }}</p>
+      {% if site.footer_text %}<p>{{ site.footer_text }}</p>{% endif %}
+    </div>
+  </footer>
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/theme.js' %}" defer></script>
+  <script src="{% static 'js/contact.js' %}" defer></script>
+</body>
+</html>

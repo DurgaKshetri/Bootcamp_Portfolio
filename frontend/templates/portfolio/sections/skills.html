@@ -1,0 +1,14 @@
+<section class="section wrap" id="skills">
+  {% include "portfolio/sections/_heading.html" %}
+  <div class="skills">
+    {% for group in skill_groups %}
+    <div>
+      <h3>{{ group.name }}</h3>
+      <ul>
+        {% for skill in group.skill_list %}<li>{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>

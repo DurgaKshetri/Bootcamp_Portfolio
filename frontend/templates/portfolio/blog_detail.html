@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}, {{ profile.full_name }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block description %}{{ post.excerpt|default:post.title }}{% endblock %}
+{% block og_description %}{{ post.excerpt|default:post.title }}{% endblock %}
+{% block content %}
+<article class="section wrap article">
+  <p><a class="link" href="{% url 'blog' %}">All articles</a></p>
+  <h1 class="page-title">{{ post.title }}</h1>
+  <p class="quiet">{{ post.published_at|date:"j F Y" }}{% if post.category %}, {{ post.category }}{% endif %}</p>
+  {% if post.cover_image %}<img src="{{ post.cover_image.url }}" width="{{ post.cover_image.width }}" height="{{ post.cover_image.height }}" alt="">{% endif %}
+  <div class="article-body">{{ post.content|linebreaks }}</div>
+</article>
+{% endblock %}

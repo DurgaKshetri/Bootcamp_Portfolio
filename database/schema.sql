@@ -1,0 +1,2 @@
+-- Django migrations are the source of truth for the database schema.
+-- Run `python manage.py migrate` to create or update all tables.

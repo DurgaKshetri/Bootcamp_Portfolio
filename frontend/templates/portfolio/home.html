@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="opening wrap" id="home">
+  <div class="opening-text">
+    <h1 class="name" style="--letters: {{ profile.full_name|length }}">{{ profile.full_name }}</h1>
+    <p class="role">{{ profile.title }}</p>
+    {% if profile.interest_list %}<p class="tagline interests">
+      <span class="interests-full">{{ profile.interests_sentence }}</span>
+      <span class="interests-turns" aria-hidden="true">{{ profile.interests_intro }} <span class="subjects">{% for subject in profile.interest_list %}<span{% if forloop.first %} class="shown"{% endif %}>{{ subject }}.</span>{% endfor %}</span></span>
+    </p>{% endif %}
+    {% if profile.tagline %}<p class="tagline">{{ profile.tagline }}</p>{% endif %}
+    {% if profile.availability %}<p class="tagline">{{ profile.availability }}</p>{% endif %}
+    <div class="actions">
+      {% if site.projects_button and projects %}<a class="button" href="#projects">{{ site.projects_button }}</a>{% endif %}
+      {% if has_resume %}<a class="button button-plain" href="{% url 'resume_download' %}">{{ site.resume_button }}</a>{% endif %}
+      {% if site.contact_button %}<a class="button button-plain" href="#contact">{{ site.contact_button }}</a>{% endif %}
+    </div>
+  </div>
+  <img class="portrait{% if profile.photo_black_and_white %} portrait-mono{% endif %}"
+    {% if profile.photo %}src="{{ profile.photo.url }}" width="{{ profile.photo.width }}" height="{{ profile.photo.height }}"
+    {% else %}src="{% static 'images/profile-original.jpeg' %}" width="691" height="1536"{% endif %}
+    alt="Portrait of {{ profile.full_name }}" fetchpriority="high">
+</section>
+{% for section in sections %}{% include section.template %}{% endfor %}
+{% endblock %}

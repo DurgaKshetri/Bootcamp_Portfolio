@@ -1,0 +1,16 @@
+<section class="section wrap" id="experience">
+  {% include "portfolio/sections/_heading.html" %}
+  <div class="jobs">
+    {% for item in experiences %}
+    <article>
+      <h3>{{ item.position }}</h3>
+      <p>{{ item.organization }}{% if item.location %}, {{ item.location }}{% endif %}</p>
+      {% if item.duration %}<p class="quiet">{{ item.duration }}</p>{% endif %}
+      <ul>
+        {% for line in item.responsibility_list %}<li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>

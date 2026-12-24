@@ -1,0 +1,5 @@
+<section class="section wrap" id="blog">
+  {% include "portfolio/sections/_heading.html" %}
+  {% for post in posts %}{% include "portfolio/_post_summary.html" %}{% endfor %}
+  <p><a class="link" href="{% url 'blog' %}">All articles</a></p>
+</section>

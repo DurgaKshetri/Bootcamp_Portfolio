@@ -1,0 +1,14 @@
+<section class="section wrap" id="certificates">
+  {% include "portfolio/sections/_heading.html" %}
+  <div class="certificates">
+    {% for certificate in certificates %}
+    <article>
+      {% if certificate.image %}<img src="{{ certificate.image.url }}" width="{{ certificate.image.width }}" height="{{ certificate.image.height }}" alt="{{ certificate.title }} certificate" loading="lazy">{% endif %}
+      <h3>{{ certificate.title }}</h3>
+      {% if certificate.institution %}<p>{{ certificate.institution }}</p>{% endif %}
+      {% if certificate.issued_on %}<p class="quiet">{{ certificate.issued_on|date:"F Y" }}</p>{% endif %}
+      {% if certificate.credential_url %}<p><a class="link" href="{{ certificate.credential_url }}" target="_blank" rel="noopener">View the certificate</a></p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>

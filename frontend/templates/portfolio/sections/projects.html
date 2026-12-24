@@ -1,0 +1,22 @@
+<section class="section band" id="projects">
+  <div class="wrap">
+    {% include "portfolio/sections/_heading.html" %}
+    {% for project in projects %}
+    <article class="project">
+      <div class="project-text">
+        <h3>{{ project.title }}</h3>
+        {{ project.description|linebreaks }}
+        {% if project.repository_url %}<p><a class="link" href="{{ project.repository_url }}" target="_blank" rel="noopener">Read the code on GitHub</a></p>{% endif %}
+      </div>
+      <div class="project-facts">
+        {% if project.image %}<img src="{{ project.image.url }}" width="{{ project.image.width }}" height="{{ project.image.height }}" alt="{{ project.image_description }}" loading="lazy">{% endif %}
+        <dl>
+          {% if project.technologies %}<div><dt>Built with</dt><dd>{{ project.technologies }}</dd></div>{% endif %}
+          {% for label, value in project.detail_list %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

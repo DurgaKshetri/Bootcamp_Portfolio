@@ -1,0 +1,13 @@
+<section class="section wrap" id="education">
+  {% include "portfolio/sections/_heading.html" %}
+  {% for item in education_items %}
+  <article class="study">
+    <p class="study-years">{{ item.duration }}</p>
+    <div>
+      <h3>{{ item.qualification }}</h3>
+      <p>{{ item.institution }}</p>
+    </div>
+    {% if item.details %}<div class="quiet">{{ item.details|linebreaks }}</div>{% endif %}
+  </article>
+  {% endfor %}
+</section>

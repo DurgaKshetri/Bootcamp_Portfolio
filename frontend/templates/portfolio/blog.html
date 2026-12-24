@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Blog, {{ profile.full_name }}{% endblock %}
+{% block og_title %}Blog, {{ profile.full_name }}{% endblock %}
+{% block content %}
+<section class="section wrap">
+  <h1 class="page-title">Blog</h1>
+  {% for post in posts %}{% include "portfolio/_post_summary.html" %}{% empty %}<p>No articles have been published yet.</p>{% endfor %}
+</section>
+{% endblock %}

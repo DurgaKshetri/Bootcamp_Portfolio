@@ -1,0 +1,5 @@
+<article class="post">
+  <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+  <p>{{ post.excerpt|default:post.content|truncatewords:30 }}</p>
+  <p class="quiet">{{ post.published_at|date:"j F Y" }}</p>
+</article>

@@ -1,0 +1,25 @@
+<section class="section wrap contact" id="contact">
+  <div>
+    {% include "portfolio/sections/_heading.html" %}
+    <p class="email"><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+    {% if profile.phone %}<p><a class="plain-link" href="tel:{{ profile.phone|cut:' ' }}">{{ profile.phone }}</a></p>{% endif %}
+    {% if profile.location %}<p>{{ profile.location }}</p>{% endif %}
+    {% if social_links %}
+    <ul class="social">
+      {% for link in social_links %}<li><a class="link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  <form class="contact-form" method="post" action="{% url 'home' %}#contact" novalidate>
+    {% csrf_token %}
+    <h3>{{ site.form_heading }}</h3>
+    {% for message in messages %}<p class="notice {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+    {% endfor %}
+    <button class="button" type="submit">{{ site.form_button }}</button>
+    <p class="form-status" aria-live="polite"></p>
+  </form>
+</section>
