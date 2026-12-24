@@ -106,9 +106,10 @@ button, input, textarea { font: inherit; color: inherit; }
   .opening-text::after { content: ""; flex: 1 0 36px; order: 1; }
   .actions { order: 2; margin-top: 0; }
 }
-/* The frame matches the photo inside the original file, so the black bars above
-   and below it stay out of view. The file itself is served untouched. */
-.portrait { justify-self: end; width: min(100%, max(320px, (100svh - 120px) * 691 / 1034)); aspect-ratio: 691 / 1034; object-fit: cover; }
+/* The photo is shown as a circle around the face. The margins fill the height of
+   the full photo, so the text beside it and below it stays in place. The file
+   itself is served untouched. */
+.portrait { --photo-width: min(100%, max(320px, (100svh - 120px) * 691 / 1034)); justify-self: end; width: var(--photo-width); aspect-ratio: 1; margin-block: calc(var(--photo-width) * .2482); border-radius: 50%; object-fit: cover; object-position: 50% 34%; }
 .portrait-mono { filter: grayscale(1) contrast(1.08); }
 
 /* Everything fades in and rises a little: Home when the page opens, the rest as it
